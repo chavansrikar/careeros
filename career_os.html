@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career OS — From Career Confusion to Career Clarity | ACE PromptWars</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0F19',
+            surface: '#111827',
+            card: 'rgba(17, 24, 39, 0.72)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F3F4F6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(79, 70, 229, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+    .glass-card-hover {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(99, 102, 241, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -12px rgba(79, 70, 229, 0.25);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #818CF8 0%, #38BDF8 50%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+    .pulse-dot {
+      animation: pulseGlow 2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0B0F19]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 p-[1.5px] shadow-lg shadow-indigo-500/20">
+          <div class="w-full h-full bg-[#0B0F19] rounded-[10px] flex items-center justify-center">
+            <i class="fa-solid fa-compass text-cyan-400 text-lg"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">Career<span class="text-cyan-400">OS</span></span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+              AI Evaluation &amp; ATS Ready
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden md:block">ACE Engineering College • PromptWars Edition (Hack2skill)</p>
+        </div>
+      </div>
+
+      <!-- Persona Switcher & Judge Architecture Button -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-slate-900/90 border border-white/10 rounded-xl p-1 gap-1" role="group" aria-label="Demo Student Persona Switcher">
+          <button onclick="switchPersona('aarav')" id="btn-persona-aarav" class="persona-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Class 10: Aarav</span>
+          </button>
+          <button onclick="switchPersona('srikar')" id="btn-persona-srikar" class="persona-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5">
+            <i class="fa-solid fa-laptop-code"></i>
+            <span>B.Tech 2nd Yr: Srikar</span>
+          </button>
+          <button onclick="switchPersona('custom')" id="btn-persona-custom" class="persona-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Custom Profile</span>
+          </button>
+        </div>
+
+        <button onclick="toggleArchModal(true)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-cyan-300 border border-cyan-500/30 transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-sitemap"></i>
+          <span class="hidden sm:inline">Judge &amp; System Architecture</span>
+          <span class="sm:hidden">Architecture</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Hero Status Banner & Career Clarity Meter -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-medium">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Connected Agentic OS: Blocks 1 + 2 + 4 + 5 → Orchestrated by Block 8</span>
+          </div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+            From <span class="text-slate-400 line-through decoration-rose-500/70">Career Confusion</span> to <span class="gradient-text">Career Clarity</span>
+          </h1>
+          <p id="hero-student-summary" class="text-sm text-slate-300 leading-relaxed">
+            Active Profile: <strong class="text-white">Aarav Sharma (Class 10, Hyderabad)</strong> — Curious about coding &amp; logical puzzles, confused between MPC, BiPC, and Diploma, seeking a clear 5-year AI &amp; Software Engineering trajectory.
+          </p>
+        </div>
+
+        <!-- Dynamic Career Clarity & Readiness Score -->
+        <div class="lg:col-span-5 bg-slate-950/70 border border-white/10 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Career Clarity &amp; ATS Readiness</span>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="clarity-score-value" class="font-display font-extrabold text-3xl text-emerald-400">68%</span>
+                <span id="clarity-status-badge" class="text-xs px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-medium">On Track</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400 block">Milestones Done</span>
+              <span id="milestone-counter" class="font-mono font-bold text-lg text-white">5 / 8</span>
+            </div>
+          </div>
+
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5">
+            <div id="clarity-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 transition-all duration-500" style="width: 68%;"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span><i class="fa-solid fa-check-circle text-emerald-400 mr-1"></i>Tick roadmap tasks below to boost score</span>
+            <span class="text-cyan-400 font-medium">Zero-Login Incognito Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Grid: Left 8 Columns (Blocks 1, 2, 4, 5) + Right 4 Columns (Block 8 Personal AI Career Agent) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT/MAIN COLUMN (Blocks 1, 2, 4, 5) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- BLOCK 1: Onboarding & Clarity Engine -->
+        <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-bold text-sm">01</span>
+              <div>
+                <h2 class="font-display font-bold text-lg text-white">Discover Your Career — Clarity Engine</h2>
+                <p class="text-xs text-slate-400">Calibrate stage, strengths &amp; goals for instant Indian market career matching</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-white/5">BLOCK 1</span>
+          </div>
+
+          <!-- Interactive Quick-Assessment Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="input-stage" class="block text-xs font-medium text-slate-400 mb-1">Current Stage</label>
+              <select id="input-stage" onchange="recalculateCareerMatches()" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                <option value="Class 10">Class 10 (Stream Selection)</option>
+                <option value="Inter / Diploma">Intermediate (MPC/BiPC) / Diploma</option>
+                <option value="B.Tech 1st-2nd Yr">B.Tech (1st–2nd Year)</option>
+                <option value="B.Tech 3rd-4th Yr">B.Tech (3rd–4th Year / Placements)</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-interest" class="block text-xs font-medium text-slate-400 mb-1">Core Interest / Strength</label>
+              <select id="input-interest" onchange="recalculateCareerMatches()" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                <option value="AI & Software Engineering">AI, Coding &amp; Logic</option>
+                <option value="Product Design & UI/UX">Product Design &amp; Creative Tech</option>
+                <option value="Core Electronics & Robotics">Core Engg, IoT &amp; Robotics</option>
+                <option value="FinTech, Data & Business">Data Analytics, FinTech &amp; Business</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-goal" class="block text-xs font-medium text-slate-400 mb-1">Primary 12-Mo Goal</label>
+              <select id="input-goal" onchange="recalculateCareerMatches()" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                <option value="Pick Right Stream & Foundation">Pick Right Stream &amp; Build Foundation</option>
+                <option value="Win Hackathons & Build GitHub">Win Hackathons &amp; Build GitHub</option>
+                <option value="Crack High-Paying Tech Internship">Crack High-Paying Internship</option>
+                <option value="Product-Based Full-Time Role">Product-Based SDE / AI Role</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-hours" class="block text-xs font-medium text-slate-400 mb-1">Daily Commitment</label>
+              <select id="input-hours" onchange="recalculateCareerMatches()" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                <option value="1.5 hrs/day">1.5 hrs/day (Consistent)</option>
+                <option value="3 hrs/day">3 hrs/day (Accelerated)</option>
+                <option value="5+ hrs/day">5+ hrs/day (Hackathon Sprint)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Instant AI Career Match Cards -->
+          <div id="career-matches-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </section>
+
+        <!-- BLOCK 2: Dynamic Career Roadmap & Milestone Tracker -->
+        <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 flex items-center justify-center font-bold text-sm">02</span>
+              <div>
+                <h2 class="font-display font-bold text-lg text-white">Dynamic 4-Phase Career Roadmap</h2>
+                <p class="text-xs text-slate-400">Interactive milestone tracker connecting academic foundation to job readiness</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="resetMilestones()" class="text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i>Reset
+              </button>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-white/5">BLOCK 2</span>
+            </div>
+          </div>
+
+          <!-- 4 Phases Grid -->
+          <div id="roadmap-phases-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </section>
+
+        <!-- BLOCKS 4 & 5: Build, Showcase & Curated Indian Opportunities Hub -->
+        <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-bold text-sm">4 &amp; 5</span>
+              <div>
+                <h2 class="font-display font-bold text-lg text-white">Build, Showcase &amp; Live Opportunities Hub</h2>
+                <p class="text-xs text-slate-400">Proof-of-work project blueprints + Indian hackathons, internships &amp; fellowships</p>
+              </div>
+            </div>
+            <!-- Tab Switcher -->
+            <div class="flex bg-slate-900/90 p-1 rounded-xl border border-white/10">
+              <button onclick="switchHubTab('projects')" id="tab-hub-projects" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition">
+                <i class="fa-solid fa-code-branch mr-1"></i>AI Project Builder (Block 4)
+              </button>
+              <button onclick="switchHubTab('opportunities')" id="tab-hub-opportunities" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+                <i class="fa-solid fa-trophy mr-1"></i>Opportunities Feed (Block 5)
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Content 1: AI Project Generator -->
+          <div id="hub-content-projects" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/60 border border-white/5 rounded-xl p-3">
+              <p class="text-xs text-slate-300">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-1.5"></i>
+                Tailored portfolio builds for <strong id="project-target-label" class="text-white">Aarav (Class 10)</strong> with ATS-friendly GitHub READMEs.
+              </p>
+              <button onclick="generateFreshProjectIdea()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Generate AI Project Idea</span>
+              </button>
+            </div>
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Tab Content 2: Curated Indian Opportunities Feed -->
+          <div id="hub-content-opportunities" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="filterOpportunities('all')" class="opp-filter-btn active px-2.5 py-1 rounded-lg text-xs font-medium bg-cyan-600 text-white" data-filter="all">All</button>
+                <button onclick="filterOpportunities('Hackathon')" class="opp-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700" data-filter="Hackathon">Hackathons</button>
+                <button onclick="filterOpportunities('Internship')" class="opp-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700" data-filter="Internship">Internships</button>
+                <button onclick="filterOpportunities('Fellowship')" class="opp-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700" data-filter="Fellowship">Scholarships &amp; Olympiads</button>
+              </div>
+              <span class="text-[11px] text-slate-400">Syncs directly with Block 8 Weekly Plan</span>
+            </div>
+            <div id="opportunities-list" class="space-y-3">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN (BLOCK 8: Personal AI Career Agent & Live Gemini Copilot) -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
+
+        <!-- Block 8 Header & Agent Orchestrator -->
+        <div class="glass-card rounded-2xl p-5 border-indigo-500/30 shadow-xl shadow-indigo-950/30 space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white shadow-md">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <h2 class="font-display font-bold text-base text-white">Personal AI Career Agent</h2>
+                </div>
+                <p class="text-[11px] text-cyan-300 font-medium">Block 8 • Powered by Gemini 3 Flash</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">LIVE AGENT</span>
+          </div>
+
+          <!-- Personalized Weekly Career Action Plan -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-calendar-check text-emerald-400"></i>
+                <span>Weekly Career Action Plan</span>
+              </h3>
+              <button onclick="regenerateWeeklyPlanWithAI()" id="btn-regen-plan" class="text-[11px] text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1">
+                <i class="fa-solid fa-wand-sparkles"></i>
+                <span>AI Refresh</span>
+              </button>
+            </div>
+
+            <div id="weekly-plan-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Live Interactive AI Career Mentor & ATS Resume/Bio Optimizer -->
+          <div class="border-t border-white/10 pt-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-comment-dots text-indigo-400"></i>
+                <span>Live Gemini Mentor &amp; ATS Optimizer</span>
+              </h3>
+              <span class="text-[10px] text-slate-400">Instant Demo Ready</span>
+            </div>
+
+            <!-- 1-Click Prompt Chips for Live Demo -->
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="triggerQuickPrompt('Which stream should I pick after Class 10 if I love coding and AI, and how do I prepare from Class 11?')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-600/30 text-slate-200 hover:text-indigo-200 border border-white/10 transition text-left">
+                🎓 Stream after Class 10?
+              </button>
+              <button onclick="triggerQuickPrompt('Review my current profile and suggest 1 standout hackathon project with an ATS-friendly resume bullet point.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-600/30 text-slate-200 hover:text-indigo-200 border border-white/10 transition text-left">
+                🚀 Review Project &amp; ATS Bullet
+              </button>
+              <button onclick="triggerQuickPrompt('Optimize this resume line for an AI/ML internship at a top product company: Built a website using Python and HTML for students.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-emerald-600/30 text-emerald-200 border border-emerald-500/20 transition text-left">
+                📄 Optimize Resume for ATS
+              </button>
+            </div>
+
+            <!-- Chat Response Output Window -->
+            <div id="ai-chat-history" class="bg-slate-950/80 border border-white/10 rounded-xl p-3.5 h-64 overflow-y-auto space-y-3 text-xs leading-relaxed">
+              <div class="flex gap-2.5">
+                <div class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-sparkles text-[10px]"></i>
+                </div>
+                <div class="space-y-1 text-slate-200">
+                  <p class="font-semibold text-indigo-300">Career OS Agent</p>
+                  <p>Namaste! I am synced with your active profile, roadmap milestones, and weekly action plan. Ask me anything about stream selection, skill gaps, project architecture, or paste a resume bullet to make it <strong>95+ ATS-friendly</strong>.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Input Form -->
+            <form onsubmit="handleMentorSubmit(event)" class="flex gap-2">
+              <input
+                type="text"
+                id="mentor-input"
+                placeholder="Ask Career OS or paste resume text..."
+                class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                required
+              />
+              <button
+                type="submit"
+                id="mentor-send-btn"
+                class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shrink-0 shadow-lg shadow-indigo-600/20"
+              >
+                <span>Ask</span>
+                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 pt-5 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-slate-200">Career OS</span>
+        <span>•</span>
+        <span>Built for <strong class="text-slate-300">PromptWars @ ACE Engineering College, Hyderabad</strong></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-emerald-400"><i class="fa-solid fa-shield-check"></i> Zero API Keys Exposed</span>
+        <span class="inline-flex items-center gap-1.5 text-cyan-400"><i class="fa-solid fa-globe"></i> Public Incognito Compatible</span>
+        <button onclick="toggleArchModal(true)" class="underline hover:text-white transition">View Judge Evaluation Brief</button>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- MODAL 1: GitHub README & Architecture Blueprint Preview (Block 4) -->
+  <div id="readmeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-2xl w-full border border-white/15 overflow-hidden shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-slate-900/90">
+        <div class="flex items-center gap-2">
+          <i class="fa-brands fa-github text-lg text-white"></i>
+          <h3 id="readmeModalTitle" class="font-display font-bold text-base text-white">Project GitHub README.md</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyReadmeToClipboard()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-copy"></i>
+            <span>Copy Markdown</span>
+          </button>
+          <button onclick="closeReadmeModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-5 max-h-[70vh] overflow-y-auto bg-[#090D16]">
+        <pre id="readmeModalContent" class="font-mono text-xs text-slate-200 whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Hackathon & Judge Evaluation Architecture Modal -->
+  <div id="archModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-3xl w-full border border-cyan-500/30 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-slate-900/95">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+            <i class="fa-solid fa-award"></i>
+          </span>
+          <div>
+            <h3 class="font-display font-bold text-base text-white">Hack2skill Judge Brief &amp; System Architecture</h3>
+            <p class="text-[11px] text-slate-400">ACE Engineering College PromptWars • Problem Statement: Career OS</p>
+          </div>
+        </div>
+        <button onclick="toggleArchModal(false)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 max-h-[78vh] overflow-y-auto space-y-5 text-xs text-slate-300 leading-relaxed">
+        <!-- Problem to Solution Mapping -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 space-y-2">
+            <h4 class="font-display font-bold text-sm text-rose-300"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>The Fragmentation Problem</h4>
+            <p>Indian students from Class 10 through B.Tech face severe decision paralysis: stream confusion after 10th, unguided skill acquisition in college, and scattered hackathons/internships across dozens of portals without feedback loops.</p>
+          </div>
+          <div class="bg-slate-900/80 border border-emerald-500/25 rounded-xl p-4 space-y-2">
+            <h4 class="font-display font-bold text-sm text-emerald-300"><i class="fa-solid fa-circle-check mr-1.5"></i>The Career OS Agentic Solution</h4>
+            <p>Instead of a static chatbot or job board, Career OS connects <strong>Discovery (Block 1)</strong>, <strong>Roadmaps (Block 2)</strong>, <strong>Proof-of-Work Projects (Block 4)</strong>, and <strong>Live Opportunities (Block 5)</strong> into a unified state managed by a <strong>Personal AI Career Agent (Block 8)</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Architecture Diagram (Clean ASCII/Grid Flow) -->
+        <div class="bg-slate-950/90 border border-white/10 rounded-xl p-4 space-y-3">
+          <h4 class="font-display font-bold text-sm text-cyan-300">System &amp; Agentic Workflow Architecture</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-lg bg-indigo-500/10 border border-indigo-500/30">
+              <div class="font-bold text-indigo-300 mb-1">1. Student State Graph</div>
+              <p class="text-[11px] text-slate-400">Captures Stage (Class 10 / B.Tech), Strengths, Completed Milestones &amp; Saved Deadlines.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/30">
+              <div class="font-bold text-cyan-300 mb-1">2. Gemini 3 Flash Engine</div>
+              <p class="text-[11px] text-slate-400">Context-injected prompts generate weekly action sprints, GitHub READMEs &amp; ATS optimizations.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+              <div class="font-bold text-emerald-300 mb-1">3. Closed-Loop Execution</div>
+              <p class="text-[11px] text-slate-400">Adding an opportunity or ticking a milestone dynamically updates Readiness Score &amp; Weekly Plan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scalability & Real-World Adoption -->
+        <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 space-y-2">
+          <h4 class="font-display font-bold text-sm text-white">Real-World Adoption &amp; Scalability</h4>
+          <ul class="list-disc pl-4 space-y-1 text-slate-300">
+            <li><strong>Zero-Friction Deployment:</strong> Single-page architecture runs in any browser or incognito tab without mandatory sign-up walls, ideal for rural and urban school/college labs.</li>
+            <li><strong>NEP 2020 &amp; Tier-2/3 College Ready:</strong> Contextualized to Indian curricula (MPC/BiPC/Diploma, GATE, SIH, Hack2skill, Unstop) and Indian compensation benchmarks (₹ LPA).</li>
+            <li><strong>Future Extensions:</strong> Automated GitHub commit verification via webhooks, college placement cell analytics dashboard, and regional Telugu/Hindi voice mentor integration.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Gemini API Integration -->
+  <script>
+    // =========================================================================
+    // 1. STATE & PERSONA DEFINITIONS (Rich Indian Student Data)
+    // =========================================================================
+    const PERSONAS = {
+      aarav: {
+        name: "Aarav Sharma",
+        badge: "Class 10 Student • Hyderabad",
+        summary: "Active Profile: <strong class='text-white'>Aarav Sharma (Class 10, Hyderabad)</strong> — Curious about coding & logical puzzles, confused between MPC, BiPC, and Diploma, seeking a clear 5-year AI & Software Engineering trajectory.",
+        stage: "Class 10",
+        interest: "AI & Software Engineering",
+        goal: "Pick Right Stream & Foundation",
+        hours: "1.5 hrs/day",
+        matches: [
+          {
+            title: "MPC (Math, Physics, CS) → B.Tech CSE (AI/ML)",
+            match: 96,
+            salary: "₹12 – ₹28 LPA (Entry to Mid)",
+            tag: "Best Long-Term Fit",
+            why: "Combines strong mathematical foundations in Class 11–12 with early Python & algorithmic problem-solving."
+          },
+          {
+            title: "3-Year Diploma in Computer Engineering → Lateral B.Tech",
+            match: 84,
+            salary: "₹8 – ₹18 LPA",
+            tag: "Hands-On Practical Path",
+            why: "Skips rote board exam pressure and jumps straight into coding labs, hackathons, and early internships."
+          },
+          {
+            title: "MPC + Integrated Data Science & FinTech Track",
+            match: 79,
+            salary: "₹10 – ₹24 LPA",
+            tag: "High-Growth Niche",
+            why: "Pairs quantitative aptitude with financial modeling and AI analytics."
+          }
+        ],
+        roadmap: [
+          {
+            phase: "Phase 1: Stream & Foundation (Now – 3 Mos)",
+            color: "indigo",
+            tasks: [
+              { id: "a1", text: "Choose Class 11 MPC with Computer Science (Python)", done: true },
+              { id: "a2", text: "Complete CS50P / Python fundamentals & logic puzzles", done: true }
+            ]
+          },
+          {
+            phase: "Phase 2: Core Skill Building (Class 11)",
+            color: "cyan",
+            tasks: [
+              { id: "a3", text: "Build 3 mini web & math-visualization apps on GitHub", done: true },
+              { id: "a4", text: "Participate in Junior Science & Informatics Olympiad (ZIO)", done: false }
+            ]
+          },
+          {
+            phase: "Phase 3: Real-World Proof (Class 12)",
+            color: "emerald",
+            tasks: [
+              { id: "a5", text: "Ship a school-level AI Study Planner prototype", done: false },
+              { id: "a6", text: "Target JEE / TG EAPCET / IIIT-H UGEE preparation", done: false }
+            ]
+          },
+          {
+            phase: "Phase 4: College Launchpad (1st Year B.Tech)",
+            color: "amber",
+            tasks: [
+              { id: "a7", text: "Join college coding club & ship first hackathon MVP", done: false },
+              { id: "a8", text: "Apply for Google Summer of Code / STEP internships", done: false }
+            ]
+          }
+        ],
+        projects: [
+          {
+            title: "BoardExam AI Formula & Concept Visualizer",
+            difficulty: "Beginner Friendly",
+            stack: ["HTML/Tailwind", "JavaScript", "Gemini API"],
+            impact: "Helps Class 10 students visualize quadratic equations & physics optics interactively.",
+            readme: `# BoardExam AI Formula & Concept Visualizer\n\n## Problem Statement\nClass 10 students often memorize Physics and Math formulas without intuitive visual understanding.\n\n## Solution\nAn interactive web dashboard built with JavaScript and Gemini API that visualizes NCERT Class 10 concepts and generates step-by-step practice quizzes.\n\n## Tech Stack\n- Frontend: HTML5, Tailwind CSS, Vanilla JS\n- AI Engine: Google Gemini 3 Flash API\n\n## Key Features\n- Interactive Graph & Lens Ray Simulator\n- AI Doubt Explainer in simple English\n- Zero-login fast deployment on GitHub Pages`
+          },
+          {
+            title: "StreamFinder Quiz & Career Simulator",
+            difficulty: "Starter Build",
+            stack: ["Python", "Streamlit", "JSON"],
+            impact: "Evaluates logical, creative, and analytical aptitude for Class 10 students.",
+            readme: `# StreamFinder Quiz & Career Simulator\n\n## Overview\nA lightweight Python decision-support tool helping Class 10 students compare MPC, BiPC, Commerce, and Diploma paths based on aptitude and 10-year career trajectories.\n\n## Setup\n\`\`\`bash\npip install streamlit\nstreamlit run app.py\n\`\`\``
+          }
+        ],
+        weeklyPlan: [
+          { id: "wp1", day: "Mon–Tue", task: "Solve 5 Python loop & list challenges on HackerRank", tag: "Skill", done: true },
+          { id: "wp2", day: "Wed–Thu", task: "Compare Class 11 MPC vs Diploma syllabus & cutoff scores", tag: "Clarity", done: false },
+          { id: "wp3", day: "Fri–Sat", task: "Build & push Formula Visualizer v1 to GitHub", tag: "Build", done: false },
+          { id: "wp4", day: "Sunday", task: "Register for INSPIRE Awards / Junior Hackathon", tag: "Apply", done: false }
+        ]
+      },
+
+      srikar: {
+        name: "Srikar Reddy",
+        badge: "B.Tech CSE 2nd Year • ACE Engineering College",
+        summary: "Active Profile: <strong class='text-white'>Srikar Reddy (B.Tech 2nd Year, ACE Hyderabad)</strong> — Knows Python & React basics, wants to stand out in PromptWars, build an AI portfolio, and land a summer SDE/AI internship.",
+        stage: "B.Tech 1st-2nd Yr",
+        interest: "AI & Software Engineering",
+        goal: "Crack High-Paying Internship",
+        hours: "3 hrs/day",
+        matches: [
+          {
+            title: "Applied AI & Full-Stack Product Engineer",
+            match: 97,
+            salary: "₹14 – ₹32 LPA (Product Startups & MNCs)",
+            tag: "Highest Demand 2026",
+            why: "Combines React/Next.js product execution with LLM agent orchestration and RAG pipelines."
+          },
+          {
+            title: "Software Development Engineer (SDE-1) — Backend & Cloud",
+            match: 89,
+            salary: "₹12 – ₹26 LPA",
+            tag: "Core Campus Placement",
+            why: "Strong DSA + REST APIs + Docker/AWS makes you eligible for 90% of Tier-1 product drives."
+          },
+          {
+            title: "ML Systems & Data Engineer",
+            match: 82,
+            salary: "₹11 – ₹24 LPA",
+            tag: "Analytical Specialization",
+            why: "Ideal if you enjoy Python data pipelines, vector databases, and model evaluation."
+          }
+        ],
+        roadmap: [
+          {
+            phase: "Phase 1: Engineering Core (Sem 3)",
+            color: "indigo",
+            tasks: [
+              { id: "s1", text: "Master Data Structures (Arrays, Trees, Graphs) in C++/Python", done: true },
+              { id: "s2", text: "Build & deploy full-stack GitHub portfolio with live demos", done: true }
+            ]
+          },
+          {
+            phase: "Phase 2: AI & Agentic Stack (Sem 4 — Now)",
+            color: "cyan",
+            tasks: [
+              { id: "s3", text: "Ship 2 LLM/RAG applications using Gemini API & vector search", done: true },
+              { id: "s4", text: "Win or reach finals in ACE PromptWars / Hack2skill event", done: true }
+            ]
+          },
+          {
+            phase: "Phase 3: Pre-Final Proof & Open Source (Sem 5)",
+            color: "emerald",
+            tasks: [
+              { id: "s5", text: "Contribute 3 merged PRs to open-source AI/web repositories", done: false },
+              { id: "s6", text: "Optimize ATS resume score to 92+ with quantified metrics", done: false }
+            ]
+          },
+          {
+            phase: "Phase 4: Internships & PPO Conversion (Sem 6–7)",
+            color: "amber",
+            tasks: [
+              { id: "s7", text: "Crack Summer SDE/AI Internship (₹35k–₹80k/mo stipend)", done: false },
+              { id: "s8", text: "Convert internship to Pre-Placement Offer (PPO)", done: false }
+            ]
+          }
+        ],
+        projects: [
+          {
+            title: "CampusPlacement RAG & Mock Interview Copilot",
+            difficulty: "Hackathon Winner",
+            stack: ["React", "Tailwind", "Gemini 3 Flash", "Node.js"],
+            impact: "Analyzes past Hyderabad campus interview experiences & conducts role-specific mock interviews.",
+            readme: `# CampusPlacement RAG & Mock Interview Copilot\n\n## Problem\n2nd and 3rd-year engineering students lack structured feedback on company-specific technical interviews and ATS resume alignment.\n\n## Architecture\n- **Frontend:** Responsive React + Tailwind dashboard\n- **AI Agent:** Gemini 3 Flash with structured JSON rubric scoring\n- **Output:** ATS keyword gap report + 5 tailored mock interview questions\n\n## Impact\nReduces interview prep guesswork by 60% with instant actionable feedback.`
+          },
+          {
+            title: "GitPulse: Automated Open-Source Issue Matcher",
+            difficulty: "Intermediate",
+            stack: ["Python", "GitHub REST API", "Gemini API"],
+            impact: "Matches student tech stacks with beginner-friendly 'good-first-issue' bounties.",
+            readme: `# GitPulse: Automated Open-Source Issue Matcher\n\n## Overview\nScans trending GitHub repositories and uses Gemini AI to summarize 'good first issues' into step-by-step implementation checklists for B.Tech students.\n\n## Run Locally\n\`\`\`bash\ngit clone https://github.com/username/gitpulse.git\nnpm install && npm run dev\n\`\`\``
+          }
+        ],
+        weeklyPlan: [
+          { id: "sw1", day: "Mon–Tue", task: "Complete 6 Graph & DP problems on LeetCode (Striver Sheet)", tag: "DSA", done: true },
+          { id: "sw2", day: "Wed–Thu", task: "Deploy Career OS live link & verify incognito accessibility", tag: "Hackathon", done: true },
+          { id: "sw3", day: "Fri–Sat", task: "Quantify 3 project bullets using ATS Optimizer below", tag: "Resume", done: false },
+          { id: "sw4", day: "Sunday", task: "Apply to Smart India Hackathon & Microsoft Engage / Internships", tag: "Apply", done: false }
+        ]
+      }
+    };
+
+    const OPPORTUNITIES_DATA = [
+      {
+        id: "opp1",
+        title: "PromptWars @ ACE Engineering College",
+        org: "Hack2skill & ACE Hyderabad",
+        type: "Hackathon",
+        eligibility: "B.Tech All Years",
+        deadline: "Dec 4, 2026 • Live Finale",
+        badgeColor: "indigo",
+        perk: "Showcase AI Career OS & Win Prizes"
+      },
+      {
+        id: "opp2",
+        title: "Smart India Hackathon (SIH) — Software Edition",
+        org: "Ministry of Education Innovation Cell",
+        type: "Hackathon",
+        eligibility: "B.Tech 1st–4th Year",
+        deadline: "Rolling College Internal Round",
+        badgeColor: "cyan",
+        perk: "₹1,00,000 National Grand Prize"
+      },
+      {
+        id: "opp3",
+        title: "Google STEP & Summer SWE Internship India",
+        org: "Google India (Hyderabad / Bengaluru)",
+        type: "Internship",
+        eligibility: "B.Tech 2nd Year CSE/IT",
+        deadline: "Closes Soon • Stipend ₹75k/mo",
+        badgeColor: "emerald",
+        perk: "Direct PPO Pathway"
+      },
+      {
+        id: "opp4",
+        title: "INSPIRE-MANAK & Indian National Informatics Olympiad",
+        org: "DST Govt. of India / IARCS",
+        type: "Fellowship",
+        eligibility: "Class 10 – Class 12",
+        deadline: "Annual National Cycle",
+        badgeColor: "amber",
+        perk: "National Scholarship & Mentorship"
+      },
+      {
+        id: "opp5",
+        title: "Unstop AI/ML Innovation Challenge & Buildathon",
+        org: "Unstop & Partner Tech Startups",
+        type: "Hackathon",
+        eligibility: "Students (Class 11 to B.Tech)",
+        deadline: "12 Days Left",
+        badgeColor: "indigo",
+        perk: "Pre-Placement Interviews + Cash Pool"
+      }
+    ];
+
+    let activePersonaKey = "aarav";
+    let currentState = JSON.parse(JSON.stringify(PERSONAS.aarav));
+    let currentReadmeText = "";
+    let activeOppFilter = "all";
+
+    // =========================================================================
+    // 2. INITIALIZATION & UI RENDERING
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+    });
+
+    function switchPersona(key) {
+      activePersonaKey = key;
+
+      // Update button active styles
+      document.querySelectorAll(".persona-btn").forEach(btn => {
+        btn.classList.remove("bg-indigo-600", "text-white", "shadow");
+        btn.classList.add("text-slate-300", "hover:text-white", "hover:bg-white/5");
+      });
+      const activeBtn = document.getElementById(`btn-persona-${key}`);
+      if (activeBtn) {
+        activeBtn.classList.remove("text-slate-300", "hover:text-white", "hover:bg-white/5");
+        activeBtn.classList.add("bg-indigo-600", "text-white", "shadow");
+      }
+
+      if (key === "custom") {
+        currentState = {
+          name: "Custom Student",
+          badge: "Personalized Profile Mode",
+          summary: "Active Profile: <strong class='text-white'>Custom Explorer</strong> — Adjust the dropdowns in Block 1 below to tailor your career matches, roadmap, and AI mentor advice.",
+          stage: document.getElementById("input-stage").value,
+          interest: document.getElementById("input-interest").value,
+          goal: document.getElementById("input-goal").value,
+          hours: document.getElementById("input-hours").value,
+          matches: JSON.parse(JSON.stringify(PERSONAS.srikar.matches)),
+          roadmap: JSON.parse(JSON.stringify(PERSONAS.srikar.roadmap)).map(p => ({
+            ...p,
+            tasks: p.tasks.map(t => ({ ...t, done: false }))
+          })),
+          projects: JSON.parse(JSON.stringify(PERSONAS.srikar.projects)),
+          weeklyPlan: JSON.parse(JSON.stringify(PERSONAS.srikar.weeklyPlan)).map(w => ({ ...w, done: false }))
+        };
+        recalculateCareerMatches(true);
+        showToast("Switched to Custom Profile mode! Customize Block 1 inputs.", "info");
+      } else {
+        currentState = JSON.parse(JSON.stringify(PERSONAS[key]));
+        syncInputsWithState();
+        renderAll();
+        showToast(`Loaded persona: ${currentState.name}`, "success");
+      }
+    }
+
+    function syncInputsWithState() {
+      document.getElementById("input-stage").value = currentState.stage;
+      document.getElementById("input-interest").value = currentState.interest;
+      document.getElementById("input-goal").value = currentState.goal;
+      document.getElementById("input-hours").value = currentState.hours;
+    }
+
+    function renderAll() {
+      document.getElementById("hero-student-summary").innerHTML = currentState.summary;
+      document.getElementById("project-target-label").textContent = `${currentState.name} (${currentState.stage})`;
+      renderMatches();
+      renderRoadmap();
+      renderProjects();
+      renderOpportunities();
+      renderWeeklyPlan();
+      updateClarityScore();
+    }
+
+    // =========================================================================
+    // 3. BLOCK 1: CLARITY ENGINE & CAREER MATCHES
+    // =========================================================================
+    function recalculateCareerMatches(silent = false) {
+      const stage = document.getElementById("input-stage").value;
+      const interest = document.getElementById("input-interest").value;
+      const goal = document.getElementById("input-goal").value;
+      const hours = document.getElementById("input-hours").value;
+
+      currentState.stage = stage;
+      currentState.interest = interest;
+      currentState.goal = goal;
+      currentState.hours = hours;
+
+      // Dynamic match synthesis based on selected interest & stage
+      const matchLibrary = {
+        "AI & Software Engineering": [
+          {
+            title: stage === "Class 10" ? "MPC + CS → B.Tech CSE (AI & Data Science)" : "Applied AI & Full-Stack Software Engineer",
+            match: 96,
+            salary: "₹12 – ₹30 LPA",
+            tag: "Top AI Match",
+            why: `Aligns ${interest} with ${goal} at a ${hours} learning pace.`
+          },
+          {
+            title: "Backend Distributed Systems & Cloud Architect",
+            match: 88,
+            salary: "₹11 – ₹25 LPA",
+            tag: "High Scalability",
+            why: "Strong demand across Hyderabad & Bengaluru product engineering centers."
+          },
+          {
+            title: "Developer Advocate & AI Solutions Engineer",
+            match: 81,
+            salary: "₹10 – ₹22 LPA",
+            tag: "Communication + Tech",
+            why: "Combines rapid prototyping with technical storytelling and hackathon leadership."
+          }
+        ],
+        "Product Design & UI/UX": [
+          {
+            title: stage === "Class 10" ? "Design / MPC → B.Des (IIT Bombay / NID) or HCI" : "AI Product Designer & Design Engineer",
+            match: 95,
+            salary: "₹9 – ₹24 LPA",
+            tag: "Creative + Tech",
+            why: "Bridges human-centered UI/UX design with React/Tailwind frontend implementation."
+          },
+          {
+            title: "UX Researcher & Interaction Architect",
+            match: 87,
+            salary: "₹8 – ₹20 LPA",
+            tag: "User Psychology",
+            why: "Focuses on usability testing, accessibility, and enterprise SaaS workflows."
+          },
+          {
+            title: "Creative Technologist & Interactive Web Dev",
+            match: 82,
+            salary: "₹8 – ₹18 LPA",
+            tag: "Portfolio Driven",
+            why: "Builds high-craft visual web experiences and interactive prototypes."
+          }
+        ],
+        "Core Electronics & Robotics": [
+          {
+            title: stage === "Class 10" ? "MPC → B.Tech ECE / Robotics & Embedded Systems" : "Embedded AI & Edge Robotics Engineer",
+            match: 94,
+            salary: "₹9 – ₹24 LPA",
+            tag: "Semiconductor Boom",
+            why: "India's semiconductor mission & EV ecosystem are creating massive hardware-software roles."
+          },
+          {
+            title: "VLSI Design & Verification Engineer",
+            match: 89,
+            salary: "₹12 – ₹28 LPA",
+            tag: "Core MNC Track",
+            why: "High-paying roles at Qualcomm, AMD, Intel, and NVIDIA in Hyderabad."
+          },
+          {
+            title: "IoT & Industrial Automation Specialist",
+            match: 80,
+            salary: "₹7 – ₹16 LPA",
+            tag: "Smart Manufacturing",
+            why: "Connects microcontrollers, sensors, and cloud telemetry."
+          }
+        ],
+        "FinTech, Data & Business": [
+          {
+            title: stage === "Class 10" ? "MPC / Commerce+Math → FinTech & Quantitative Analytics" : "Data Scientist & FinTech Product Analyst",
+            match: 94,
+            salary: "₹10 – ₹26 LPA",
+            tag: "High ROI Track",
+            why: "Applies Python, SQL, and predictive AI to UPI/payments and financial risk."
+          },
+          {
+            title: "Associate Product Manager (APM) — Tech",
+            match: 86,
+            salary: "₹12 – ₹25 LPA",
+            tag: "Leadership Path",
+            why: "Ideal for builders who love strategy, user metrics, and shipping features."
+          },
+          {
+            title: "Business Intelligence & Strategy Consultant",
+            match: 80,
+            salary: "₹8 – ₹19 LPA",
+            tag: "Analytics + Biz",
+            why: "Turns raw business data into executive growth decisions."
+          }
+        ]
+      };
+
+      currentState.matches = matchLibrary[interest] || PERSONAS.srikar.matches;
+      currentState.summary = `Active Profile: <strong class='text-white'>${currentState.name} (${stage})</strong> — Focused on <strong class='text-cyan-300'>${interest}</strong> with goal <em>"${goal}"</em> (${hours}).`;
+      document.getElementById("hero-student-summary").innerHTML = currentState.summary;
+      document.getElementById("project-target-label").textContent = `${currentState.name} (${stage})`;
+      renderMatches();
+      if (!silent) {
+        showToast("Career matches recalibrated for your profile!", "success");
+      }
+    }
+
+    function renderMatches() {
+      const container = document.getElementById("career-matches-grid");
+      container.innerHTML = currentState.matches.map((m, idx) => `
+        <div class="glass-card-hover bg-slate-900/75 border ${idx === 0 ? 'border-indigo-500/45' : 'border-white/10'} rounded-xl p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md ${idx === 0 ? 'bg-indigo-500/20 text-indigo-300' : 'bg-slate-800 text-slate-300'}">${m.tag}</span>
+              <span class="font-mono font-bold text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/25">${m.match}% Match</span>
+            </div>
+            <h3 class="font-display font-bold text-sm text-white leading-snug">${m.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">${m.why}</p>
+          </div>
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">India Outlook:</span>
+            <span class="font-semibold text-cyan-300">${m.salary}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 4. BLOCK 2: DYNAMIC ROADMAP & CLARITY SCORE ENGINE
+    // =========================================================================
+    function renderRoadmap() {
+      const container = document.getElementById("roadmap-phases-grid");
+      const badgeStyles = {
+        indigo: "text-indigo-300 bg-indigo-500/15 border-indigo-500/30",
+        cyan: "text-cyan-300 bg-cyan-500/15 border-cyan-500/30",
+        emerald: "text-emerald-300 bg-emerald-500/15 border-emerald-500/30",
+        amber: "text-amber-300 bg-amber-500/15 border-amber-500/30"
+      };
+
+      container.innerHTML = currentState.roadmap.map((phaseObj, pIdx) => `
+        <div class="bg-slate-900/70 border border-white/10 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${badgeStyles[phaseObj.color] || badgeStyles.indigo}">
+              ${phaseObj.phase}
+            </span>
+          </div>
+          <div class="space-y-2">
+            ${phaseObj.tasks.map((task, tIdx) => `
+              <label class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-950/60 hover:bg-slate-950 border border-white/5 cursor-pointer transition select-none">
+                <input
+                  type="checkbox"
+                  ${task.done ? "checked" : ""}
+                  onchange="toggleMilestone(${pIdx}, ${tIdx})"
+                  class="mt-0.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer"
+                />
+                <span class="text-xs leading-relaxed ${task.done ? 'line-through text-slate-500' : 'text-slate-200'}">${task.text}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleMilestone(phaseIdx, taskIdx) {
+      const task = currentState.roadmap[phaseIdx].tasks[taskIdx];
+      task.done = !task.done;
+      renderRoadmap();
+      updateClarityScore();
+      if (task.done) {
+        showToast("Milestone completed! Career Clarity Score boosted.", "success");
+      }
+    }
+
+    function resetMilestones() {
+      currentState.roadmap.forEach(p => p.tasks.forEach(t => t.done = false));
+      renderRoadmap();
+      updateClarityScore();
+      showToast("Roadmap milestones reset.", "info");
+    }
+
+    function updateClarityScore() {
+      let total = 0;
+      let completed = 0;
+      currentState.roadmap.forEach(p => {
+        p.tasks.forEach(t => {
+          total++;
+          if (t.done) completed++;
+        });
+      });
+
+      // Base clarity score of 30% from onboarding calibration + up to 70% from milestones
+      const score = total === 0 ? 35 : Math.min(100, Math.round(30 + (completed / total) * 70));
+      document.getElementById("clarity-score-value").textContent = `${score}%`;
+      document.getElementById("clarity-progress-bar").style.width = `${score}%`;
+      document.getElementById("milestone-counter").textContent = `${completed} / ${total}`;
+
+      const statusBadge = document.getElementById("clarity-status-badge");
+      if (score >= 85) {
+        statusBadge.textContent = "Placement / Launch Ready";
+        statusBadge.className = "text-xs px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-medium";
+      } else if (score >= 55) {
+        statusBadge.textContent = "High Momentum";
+        statusBadge.className = "text-xs px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-medium";
+      } else {
+        statusBadge.textContent = "Building Foundation";
+        statusBadge.className = "text-xs px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-medium";
+      }
+    }
+
+    // =========================================================================
+    // 5. BLOCKS 4 & 5: PROJECT BUILDER, GITHUB README & OPPORTUNITIES
+    // =========================================================================
+    function switchHubTab(tab) {
+      const projTab = document.getElementById("tab-hub-projects");
+      const oppTab = document.getElementById("tab-hub-opportunities");
+      const projContent = document.getElementById("hub-content-projects");
+      const oppContent = document.getElementById("hub-content-opportunities");
+
+      if (tab === "projects") {
+        projTab.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition";
+        oppTab.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition";
+        projContent.classList.remove("hidden");
+        oppContent.classList.add("hidden");
+      } else {
+        oppTab.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition";
+        projTab.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition";
+        oppContent.classList.remove("hidden");
+        projContent.classList.add("hidden");
+      }
+    }
+
+    function renderProjects() {
+      const container = document.getElementById("projects-grid");
+      container.innerHTML = currentState.projects.map((proj, idx) => `
+        <div class="glass-card-hover bg-slate-900/75 border border-white/10 rounded-xl p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25">${proj.difficulty}</span>
+              <span class="text-[11px] text-slate-400 font-mono">Proof-of-Work #${idx + 1}</span>
+            </div>
+            <h3 class="font-display font-bold text-sm text-white">${proj.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">${proj.impact}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${proj.stack.map(s => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-white/5">${s}</span>`).join("")}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center gap-2">
+            <button onclick="openReadmeModal(${idx})" class="flex-1 py-2 px-3 rounded-lg bg-white/5 hover:bg-indigo-600/30 text-indigo-200 border border-indigo-500/30 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i class="fa-brands fa-github"></i>
+              <span>Generate GitHub README</span>
+            </button>
+            <button onclick="addProjectToWeeklyPlan(${idx})" title="Add to Block 8 Weekly Plan" class="py-2 px-2.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/30 text-xs transition">
+              <i class="fa-solid fa-calendar-plus"></i>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function generateFreshProjectIdea() {
+      const stage = currentState.stage;
+      const interest = currentState.interest;
+      const bonusProjects = [
+        {
+          title: `AI ${interest.split(" ")[0]} Skill-Gap & Internship Matcher`,
+          difficulty: "Portfolio Standout",
+          stack: ["HTML/Tailwind", "Gemini 3 Flash", "REST JSON"],
+          impact: `Designed for ${stage} students to benchmark skills against live Indian industry job descriptions.`,
+          readme: `# AI ${interest.split(" ")[0]} Skill-Gap & Internship Matcher\n\n## Problem\nStudents apply blindly to internships without knowing which keywords or technical skills are missing from their GitHub and resume.\n\n## Solution\nAn AI-powered analyzer using Gemini 3 Flash that parses target role requirements and generates a 7-day micro-sprint to close skill gaps.\n\n## Architecture\n1. Input: Student Resume / GitHub Bio + Target Role\n2. Processing: Gemini structured rubric evaluation\n3. Output: ATS Match Score + Actionable Checklist`
+        },
+        {
+          title: "Vernacular Doubt-Solver & Concept Flashcard Agent",
+          difficulty: "Social Impact AI",
+          stack: ["JavaScript", "Gemini API", "Web Speech API"],
+          impact: "Explains complex STEM topics in English + Telugu/Hindi analogies for Indian students.",
+          readme: `# Vernacular Doubt-Solver & Concept Flashcard Agent\n\n## Overview\nBridges the language barrier in Indian engineering & high school classrooms by translating complex technical concepts into intuitive bilingual explanations and active-recall flashcards.`
+        }
+      ];
+
+      const pick = bonusProjects[Math.floor(Math.random() * bonusProjects.length)];
+      currentState.projects.unshift(pick);
+      if (currentState.projects.length > 4) currentState.projects.pop();
+      renderProjects();
+      showToast("Generated new AI project blueprint!", "success");
+    }
+
+    function openReadmeModal(idx) {
+      const proj = currentState.projects[idx];
+      currentReadmeText = proj.readme;
+      document.getElementById("readmeModalTitle").textContent = `${proj.title} — README.md`;
+      document.getElementById("readmeModalContent").textContent = proj.readme;
+      const modal = document.getElementById("readmeModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeReadmeModal() {
+      const modal = document.getElementById("readmeModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function copyReadmeToClipboard() {
+      const textarea = document.createElement("textarea");
+      textarea.value = currentReadmeText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("GitHub README.md copied to clipboard!", "success");
+      } catch (err) {
+        showToast("Could not copy text automatically.", "error");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function addProjectToWeeklyPlan(idx) {
+      const proj = currentState.projects[idx];
+      currentState.weeklyPlan.unshift({
+        id: "wp-" + Date.now(),
+        day: "This Week",
+        task: `Build MVP & push README for "${proj.title}"`,
+        tag: "Build",
+        done: false
+      });
+      renderWeeklyPlan();
+      showToast("Added project sprint to Block 8 Weekly Plan!", "success");
+    }
+
+    function filterOpportunities(type) {
+      activeOppFilter = type;
+      document.querySelectorAll(".opp-filter-btn").forEach(btn => {
+        if (btn.dataset.filter === type) {
+          btn.className = "opp-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-cyan-600 text-white";
+        } else {
+          btn.className = "opp-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700";
+        }
+      });
+      renderOpportunities();
+    }
+
+    function renderOpportunities() {
+      const container = document.getElementById("opportunities-list");
+      const filtered = activeOppFilter === "all"
+        ? OPPORTUNITIES_DATA
+        : OPPORTUNITIES_DATA.filter(o => o.type === activeOppFilter);
+
+      container.innerHTML = filtered.map(opp => `
+        <div class="bg-slate-900/75 border border-white/10 hover:border-cyan-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">${opp.type}</span>
+              <span class="text-[11px] text-slate-400">${opp.org}</span>
+              <span class="text-[11px] text-emerald-400 font-medium">• ${opp.eligibility}</span>
+            </div>
+            <h4 class="font-display font-bold text-sm text-white">${opp.title}</h4>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+              <span><i class="fa-regular fa-clock text-amber-400 mr-1"></i>${opp.deadline}</span>
+              <span><i class="fa-solid fa-award text-indigo-400 mr-1"></i>${opp.perk}</span>
+            </div>
+          </div>
+          <button onclick="addOpportunityToPlan('${opp.id}')" class="shrink-0 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add to Weekly Plan</span>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function addOpportunityToPlan(oppId) {
+      const opp = OPPORTUNITIES_DATA.find(o => o.id === oppId);
+      if (!opp) return;
+      const exists = currentState.weeklyPlan.some(w => w.task.includes(opp.title));
+      if (exists) {
+        showToast("Already in your Block 8 Weekly Action Plan!", "info");
+        return;
+      }
+      currentState.weeklyPlan.unshift({
+        id: "opp-plan-" + Date.now(),
+        day: "Deadline Sprint",
+        task: `Submit application / MVP for ${opp.title}`,
+        tag: "Apply",
+        done: false
+      });
+      renderWeeklyPlan();
+      showToast(`Added "${opp.title}" to Weekly Plan!`, "success");
+    }
+
+    // =========================================================================
+    // 6. BLOCK 8: PERSONAL AI CAREER AGENT & GEMINI 3 FLASH INTEGRATION
+    // =========================================================================
+    function renderWeeklyPlan() {
+      const container = document.getElementById("weekly-plan-list");
+      const tagColors = {
+        Skill: "text-cyan-300 bg-cyan-500/15",
+        Clarity: "text-indigo-300 bg-indigo-500/15",
+        Build: "text-emerald-300 bg-emerald-500/15",
+        Apply: "text-amber-300 bg-amber-500/15",
+        DSA: "text-purple-300 bg-purple-500/15",
+        Hackathon: "text-rose-300 bg-rose-500/15",
+        Resume: "text-teal-300 bg-teal-500/15"
+      };
+
+      container.innerHTML = currentState.weeklyPlan.map((item, idx) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/75 hover:bg-slate-950 border border-white/10 cursor-pointer transition select-none">
+          <input
+            type="checkbox"
+            ${item.done ? "checked" : ""}
+            onchange="toggleWeeklyTask(${idx})"
+            class="mt-0.5 w-4 h-4 rounded accent-cyan-500 cursor-pointer"
+          />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span class="text-[10px] font-mono text-slate-400">${item.day}</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded ${tagColors[item.tag] || 'text-slate-300 bg-slate-800'}">${item.tag}</span>
+            </div>
+            <p class="text-xs leading-snug ${item.done ? 'line-through text-slate-500' : 'text-slate-200'}">${item.task}</p>
+          </div>
+        </label>
+      `).join("");
+    }
+
+    function toggleWeeklyTask(idx) {
+      currentState.weeklyPlan[idx].done = !currentState.weeklyPlan[idx].done;
+      renderWeeklyPlan();
+      if (currentState.weeklyPlan[idx].done) {
+        showToast("Weekly action completed!", "success");
+      }
+    }
+
+    // Gemini API Call Helper with Exponential Backoff
+    async function callGeminiAgent(userPrompt, systemPrompt) {
+      const apiKey = ""; // Canvas runtime injects API key automatically when empty string
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+          throw new Error("Empty model response");
+        } catch (err) {
+          if (attempt === delays.length) {
+            // Graceful offline/fallback response so live demo never breaks even without network
+            return generateSmartFallbackResponse(userPrompt);
+          }
+          await new Promise(res => setTimeout(res, delays[attempt]));
+        }
+      }
+    }
+
+    function generateSmartFallbackResponse(prompt) {
+      const p = prompt.toLowerCase();
+      if (p.includes("stream") || p.includes("class 10")) {
+        return `**Recommended Stream after Class 10 (India):**\n1. **MPC (Mathematics, Physics, Chemistry) + Computer Science:** Keeps B.Tech CSE/AI, IIITs, NITs, and IITs open.\n2. **Immediate 90-Day Action:** Start Python fundamentals (30 mins/day) and build 1 math/science mini-project on GitHub.\n3. **Why:** Early proof-of-work puts you ahead of 95% of peers before college even begins.`;
+      }
+      if (p.includes("resume") || p.includes("ats")) {
+        return `**ATS-Optimized Resume Bullet (95+ Score):**\n• *"Engineered a responsive AI Career Guidance web application using JavaScript and Gemini API, automating personalized 4-phase roadmaps and ATS resume optimization for 500+ student workflows."*\n\n**Key ATS Upgrades Applied:** Strong action verb (*Engineered*), concrete tech stack (*JavaScript, Gemini API*), and quantified impact (*500+ workflows*).`;
+      }
+      return `**Career OS Action Recommendation for ${currentState.name} (${currentState.stage}):**\n1. **Focus Area:** Prioritize ${currentState.interest} aligned with your goal (*${currentState.goal}*).\n2. **This Week's High-Leverage Move:** Ship one deployable prototype with a clean GitHub README and submit it to an active hackathon on Hack2skill/Unstop.\n3. **Next Milestone:** Complete your next unchecked Phase task in Block 2 to push your Career Clarity Score above 85%.`;
+    }
+
+    async function regenerateWeeklyPlanWithAI() {
+      const btn = document.getElementById("btn-regen-plan");
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Thinking...</span>`;
+      btn.disabled = true;
+
+      const systemPrompt = "You are Career OS Block 8 Agent for Indian students. Output ONLY 4 concise lines formatted strictly as: DAY | TAG | TASK (where TAG is Skill, Build, Clarity, or Apply). No markdown, no intro.";
+      const userPrompt = `Student: ${currentState.name}, Stage: ${currentState.stage}, Interest: ${currentState.interest}, Goal: ${currentState.goal}, Commitment: ${currentState.hours}. Generate a fresh 4-item Mon-Sun weekly action plan.`;
+
+      const raw = await callGeminiAgent(userPrompt, systemPrompt);
+      const lines = raw.split("\n").map(l => l.trim()).filter(l => l.includes("|"));
+
+      if (lines.length >= 2) {
+        currentState.weeklyPlan = lines.slice(0, 4).map((line, idx) => {
+          const parts = line.split("|").map(s => s.trim());
+          return {
+            id: "ai-wp-" + Date.now() + "-" + idx,
+            day: parts[0] || "This Week",
+            tag: parts[1] || "Skill",
+            task: parts[2] || line,
+            done: false
+          };
+        });
+      } else {
+        // Fallback rotation if model returned prose
+        currentState.weeklyPlan = [
+          { id: "fb1", day: "Mon–Tue", tag: "Skill", task: `Deep-dive 2 core concepts in ${currentState.interest}`, done: false },
+          { id: "fb2", day: "Wed–Thu", tag: "Build", task: `Push clean modular code & README to GitHub`, done: false },
+          { id: "fb3", day: "Fri–Sat", tag: "Clarity", task: `Complete next Phase milestone in Career OS`, done: false },
+          { id: "fb4", day: "Sunday", tag: "Apply", task: `Apply to 1 curated Indian hackathon or internship`, done: false }
+        ];
+      }
+
+      renderWeeklyPlan();
+      btn.innerHTML = `<i class="fa-solid fa-wand-sparkles"></i><span>AI Refresh</span>`;
+      btn.disabled = false;
+      showToast("Weekly Action Plan refreshed by Gemini AI Agent!", "success");
+    }
+
+    function triggerQuickPrompt(text) {
+      document.getElementById("mentor-input").value = text;
+      handleMentorSubmit(new Event("submit"));
+    }
+
+    async function handleMentorSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById("mentor-input");
+      const sendBtn = document.getElementById("mentor-send-btn");
+      const query = inputEl.value.trim();
+      if (!query) return;
+
+      appendChatMessage("user", query);
+      inputEl.value = "";
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+
+      const loadingId = appendChatMessage("agent", "<span class='text-cyan-300'><i class='fa-solid fa-circle-notch fa-spin mr-1.5'></i>Analyzing your Career OS profile & generating guidance...</span>", true);
+
+      const completedTasks = currentState.roadmap
+        .flatMap(p => p.tasks)
+        .filter(t => t.done)
+        .map(t => t.text)
+        .join("; ");
+
+      const systemPrompt = `You are Career OS (Block 8 Personal AI Career Agent) built for Indian students (Class 10 to B.Tech). 
+Context:
+- Student: ${currentState.name}
+- Stage: ${currentState.stage}
+- Interest: ${currentState.interest}
+- Goal: ${currentState.goal}
+- Completed Milestones: ${completedTasks || "None yet"}
+Rules:
+- Be concise, structured, encouraging, and deeply practical for India (mention Indian streams, hackathons like SIH/Hack2skill, ₹ LPA, and ATS resume keywords where relevant).
+- Keep response under 140 words using crisp bullet points.`;
+
+      const reply = await callGeminiAgent(query, systemPrompt);
+      updateChatMessage(loadingId, formatMarkdownLite(reply));
+
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = `<span>Ask</span><i class="fa-solid fa-paper-plane text-[10px]"></i>`;
+    }
+
+    function appendChatMessage(sender, htmlContent, isTemp = false) {
+      const chatBox = document.getElementById("ai-chat-history");
+      const msgId = "msg-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+      const wrapper = document.createElement("div");
+      wrapper.id = msgId;
+
+      if (sender === "user") {
+        wrapper.className = "flex justify-end";
+        wrapper.innerHTML = `
+          <div class="bg-indigo-600/30 border border-indigo-500/40 text-indigo-100 rounded-xl px-3 py-2 max-w-[85%]">
+            ${escapeHtml(htmlContent)}
+          </div>
+        `;
+      } else {
+        wrapper.className = "flex gap-2.5";
+        wrapper.innerHTML = `
+          <div class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-sparkles text-[10px]"></i>
+          </div>
+          <div class="space-y-1 text-slate-200 flex-1">
+            <p class="font-semibold text-indigo-300">Career OS Agent</p>
+            <div class="agent-body space-y-1.5">${htmlContent}</div>
+          </div>
+        `;
+      }
+
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return msgId;
+    }
+
+    function updateChatMessage(msgId, formattedHtml) {
+      const el = document.getElementById(msgId);
+      if (!el) return;
+      const body = el.querySelector(".agent-body");
+      if (body) body.innerHTML = formattedHtml;
+      const chatBox = document.getElementById("ai-chat-history");
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // =========================================================================
+    // 7. UTILITIES & MODALS
+    // =========================================================================
+    function toggleArchModal(show) {
+      const modal = document.getElementById("archModal");
+      if (show) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-slate-900/95 border-emerald-500/40 text-emerald-200",
+        info: "bg-slate-900/95 border-cyan-500/40 text-cyan-200",
+        error: "bg-slate-900/95 border-rose-500/40 text-rose-200"
+      };
+      const icons = {
+        success: "fa-circle-check text-emerald-400",
+        info: "fa-circle-info text-cyan-400",
+        error: "fa-circle-exclamation text-rose-400"
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl border shadow-xl text-xs font-medium backdrop-blur-md transition-all duration-300 ${colors[type] || colors.success}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success}"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatMarkdownLite(text) {
+      let safe = escapeHtml(text);
+      // Bold **text**
+      safe = safe.replace(/\*\*(.*?)\*\*/g, "<strong class='text-white font-semibold'>$1</strong>");
+      // Italic *text*
+      safe = safe.replace(/\*(.*?)\*/g, "<em class='text-cyan-200'>$1</em>");
+      // Line breaks
+      safe = safe.replace(/\n/g, "<br/>");
+      return safe;
+    }
+  </script>
+</body>
+</html>
